@@ -1,0 +1,150 @@
+@import "tailwindcss";
+
+@theme {
+  --font-serif: "Crimson Text", "Georgia", serif;
+  --font-medieval: "MedievalSharp", cursive;
+  --color-magic-gold: #c5a059;
+  --color-magic-dark: #1a140f;
+  --color-magic-accent: #8b0000;
+}
+
+@import url('https://fonts.googleapis.com/css2?family=Crimson+Text:ital,wght@0,400;0,600;0,700;1,400&family=MedievalSharp&display=swap');
+
+body {
+  background-color: #0d0b09;
+  background-image: 
+    radial-gradient(circle at 50% 50%, rgba(139, 0, 0, 0.05) 0%, transparent 70%),
+    url("https://www.transparenttextures.com/patterns/dark-matter.png");
+  color: #e0d7c6;
+  font-family: var(--font-serif);
+  overflow-x: hidden;
+}
+
+.medieval-font {
+  font-family: var(--font-medieval);
+  letter-spacing: 0.05em;
+}
+
+.parchment {
+  background-color: #e8d4a2;
+  background-image: url("https://www.transparenttextures.com/patterns/paper-fibers.png");
+  color: #2c1e11;
+  box-shadow: 0 20px 50px rgba(0,0,0,0.8), inset 0 0 100px rgba(0,0,0,0.1);
+  border: 12px solid transparent;
+  border-image: url("https://www.transparenttextures.com/patterns/aged-paper.png") 30 stretch;
+  position: relative;
+}
+
+.parchment::before {
+  content: '';
+  position: absolute;
+  inset: -15px;
+  border: 2px solid #c5a059;
+  pointer-events: none;
+  opacity: 0.5;
+}
+
+.magic-border {
+  position: relative;
+  border: 2px solid #c5a059;
+  padding: 10px;
+}
+
+.magic-border::after {
+  content: '✦';
+  position: absolute;
+  top: -10px;
+  left: -10px;
+  background: #0d0b09;
+  color: #c5a059;
+  padding: 0 5px;
+}
+
+.magic-border::before {
+  content: '✦';
+  position: absolute;
+  bottom: -10px;
+  right: -10px;
+  background: #0d0b09;
+  color: #c5a059;
+  padding: 0 5px;
+}
+
+.breathing-light {
+  animation: breathe 4s ease-in-out infinite;
+}
+
+@keyframes breathe {
+  0%, 100% { filter: drop-shadow(0 0 5px rgba(197, 160, 89, 0.4)); }
+  50% { filter: drop-shadow(0 0 25px rgba(197, 160, 89, 0.7)); }
+}
+
+.spell-scroll {
+  background: #f4e4bc;
+  background-image: url("https://www.transparenttextures.com/patterns/paper-fibers.png");
+  border-radius: 2px;
+  padding: 1.5rem 3rem;
+  box-shadow: 0 10px 20px rgba(0,0,0,0.5);
+  transform: rotate(-0.5deg);
+  border-left: 8px solid #8b0000;
+  border-right: 8px solid #8b0000;
+  position: relative;
+}
+
+.spell-scroll::before, .spell-scroll::after {
+  content: '';
+  position: absolute;
+  width: 20px;
+  height: 100%;
+  background: #2c1e11;
+  top: 0;
+  border-radius: 10px;
+}
+
+.spell-scroll::before { left: -14px; }
+.spell-scroll::after { right: -14px; }
+
+.mirror {
+  transform: scaleX(-1);
+}
+
+.magic-particle {
+  position: absolute;
+  pointer-events: none;
+  background: radial-gradient(circle, #fff 0%, transparent 70%);
+  border-radius: 50%;
+  z-index: 100;
+}
+
+/* Medieval Divider */
+.divider {
+  height: 2px;
+  background: linear-gradient(to right, transparent, #c5a059, transparent);
+  margin: 20px 0;
+  position: relative;
+}
+
+.divider::after {
+  content: '⚜';
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  background: inherit;
+  padding: 0 10px;
+  color: #c5a059;
+  font-size: 1.2rem;
+}
+
+.material-card {
+  background: rgba(26, 20, 15, 0.8);
+  border: 1px solid rgba(197, 160, 89, 0.2);
+  transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.material-card:hover {
+  border-color: #c5a059;
+  background: rgba(197, 160, 89, 0.1);
+  box-shadow: 0 0 30px rgba(197, 160, 89, 0.2);
+}
+

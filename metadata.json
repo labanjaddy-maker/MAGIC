@@ -1,0 +1,7 @@
+{
+  "name": "Harry Potter: Animagus Laboratory",
+  "description": "An interactive AR experience where you select magical materials and cast spells using hand gestures to brew potions.",
+  "requestFramePermissions": [
+    "camera"
+  ]
+}
